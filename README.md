@@ -2,7 +2,7 @@
 
 Live demo: https://vm-app-eight.vercel.app
 
-Infinity is a Learning Management System (LMS) where students create custom AI tutors ("Allies") and have real-time voice conversations with them on any topic. Built as a portfolio project to explore how AI voice agents, subscription billing, and modern full-stack tooling fit together in a real product.
+Infinity is a Learning Management System (LMS) where students create custom AI tutors ("Allies") and have real-time voice conversations with them on any topic. I built it to learn how AI voice agents, subscription billing and a full-stack app fit together.
 
 ## Features
 
@@ -14,6 +14,20 @@ Infinity is a Learning Management System (LMS) where students create custom AI t
 - **Subscription billing** — Free / Core Student / Proactive Learner plans via Clerk Billing (Stripe), with real plan-based limits enforced on how many allies a user can create.
 - **Rate-limited sessions** — voice sessions are capped at 5 starts per 10 minutes per user to guard against runaway API costs.
 - **Persistent data** — allies and bookmarks are stored in Supabase (Postgres) with row-level access tied to the signed-in user.
+
+## Credit and what I added
+
+This started from JavaScript Mastery's tutorial, [Build and Deploy a LMS SaaS with Next.js, Supabase & Payments](https://jsmastery.com/module/build-and-deploy-a-lms-saas-with-next-js-supabase-payments/converso-intro). I followed it for the page layout, the tutor form, Clerk sign-in and billing setup, the Supabase connection and the library search. The starter design and icons are theirs.
+
+I added these after the part of the tutorial I followed:
+
+- **Voice sessions**, with a time limit based on the length you choose
+- **Bookmarks**, with their own database table and access rules
+- **My Journey**, which shows your tutors, bookmarks and how much of your plan you've used
+- **Plan limits checked on the server**, so they can't be skipped from the browser
+- **A limit of 5 voice sessions per 10 minutes** for each user, to control API costs
+
+The tutorial has its own versions of some of these, such as voice sessions, bookmarks and My Journey.
 
 ## Tech Stack
 
